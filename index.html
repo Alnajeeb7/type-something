@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Display</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- COMPACT TOP BAR -->
+  <div id="toolbar">
+    <button id="settingsBtn" class="icon-btn" aria-label="Settings">⚙</button>
+    <button id="timerBtn" class="icon-btn" aria-label="Timer">⏱</button>
+    <span id="modeLabel">Static</span>
+    <div class="top-spacer"></div>
+    <button id="toggleInputBtn" class="icon-btn" aria-label="Hide input">⌨</button>
+    <button id="fullscreenBtn" class="icon-btn" aria-label="Fullscreen">⛶</button>
+  </div>
+
+  <!-- SETTINGS PANEL (slides up from bottom) -->
+  <div id="settingsOverlay"></div>
+  <div id="settingsPanel">
+    <div class="panel-handle"></div>
+
+    <div class="row">
+      <div class="field">
+        <label>Font</label>
+        <select id="fontFamily">
+          <option value="'Segoe UI', sans-serif">Sans (Segoe UI)</option>
+          <option value="Arial, sans-serif">Arial</option>
+          <option value="Helvetica, Arial, sans-serif">Helvetica</option>
+          <option value="Verdana, sans-serif">Verdana</option>
+          <option value="Tahoma, sans-serif">Tahoma</option>
+          <option value="Trebuchet MS, sans-serif">Trebuchet MS</option>
+          <option value="'Times New Roman', Times, serif">Times New Roman</option>
+          <option value="Georgia, serif">Georgia</option>
+          <option value="Garamond, serif">Garamond</option>
+          <option value="'Palatino Linotype', Palatino, serif">Palatino</option>
+          <option value="'Courier New', monospace">Courier New</option>
+          <option value="Consolas, monospace">Consolas</option>
+          <option value="'Arial Black', sans-serif">Arial Black</option>
+          <option value="Impact, sans-serif">Impact</option>
+          <option value="'Brush Script MT', cursive">Brush Script</option>
+          <option value="'Comic Sans MS', cursive">Comic Sans</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Mode</label>
+        <select id="displayMode">
+          <option value="static">Static</option>
+          <option value="scroll-h">Scroll Horizontal</option>
+          <option value="scroll-v">Teleprompter</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Text Color</label>
+        <input type="color" id="textColor" value="#ffffff">
+      </div>
+      <div class="field">
+        <label>Background</label>
+        <input type="color" id="bgColor" value="#000000">
+      </div>
+    </div>
+
+    <div class="field full">
+      <label>Size <span id="fontSizeVal">80</span></label>
+      <input type="range" id="fontSize" min="20" max="300" value="80">
+    </div>
+
+    <div class="field full">
+      <label>Speed <span id="speedVal">6</span></label>
+      <input type="range" id="scrollSpeed" min="1" max="20" value="6">
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Align</label>
+        <select id="alignMode">
+          <option value="center">Center</option>
+          <option value="left">Left</option>
+          <option value="right">Right</option>
+        </select>
+      </div>
+      <div class="field checkbox-field">
+        <label><input type="checkbox" id="boldToggle"> Bold</label>
+        <label><input type="checkbox" id="italicToggle"> Italic</label>
+      </div>
+    </div>
+
+    <button id="closeSettingsBtn">Done</button>
+  </div>
+
+  <!-- TIMER SETUP MODAL -->
+  <div id="timerOverlay"></div>
+  <div id="timerModal">
+    <h2>Set Timer</h2>
+    <div class="timer-inputs">
+      <div class="timer-field">
+        <label>Minutes</label>
+        <input type="number" id="timerMinutes" min="0" max="600" value="5" inputmode="numeric">
+      </div>
+      <span class="timer-colon">:</span>
+      <div class="timer-field">
+        <label>Seconds</label>
+        <input type="number" id="timerSeconds" min="0" max="59" value="0" inputmode="numeric">
+      </div>
+    </div>
+    <div class="timer-presets">
+      <button class="preset-btn" data-mins="1">1m</button>
+      <button class="preset-btn" data-mins="5">5m</button>
+      <button class="preset-btn" data-mins="10">10m</button>
+      <button class="preset-btn" data-mins="25">25m</button>
+    </div>
+    <div class="timer-modal-actions">
+      <button id="timerCancelBtn" class="secondary-btn">Cancel</button>
+      <button id="timerStartBtn">Start</button>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN COUNTDOWN DISPLAY -->
+  <div id="timerCountdownScreen">
+
+    <!-- in-running settings strip -->
+    <div id="timerSettingsBar">
+      <div class="ts-field">
+        <label>Font</label>
+        <select id="timerFontFamily">
+          <option value="'Helvetica Neue', Arial, sans-serif" selected>Sans</option>
+          <option value="Arial, sans-serif">Arial</option>
+          <option value="Verdana, sans-serif">Verdana</option>
+          <option value="'Arial Narrow', sans-serif">Condensed</option>
+          <option value="Impact, sans-serif">Impact</option>
+          <option value="'Times New Roman', Times, serif">Times New Roman</option>
+          <option value="Georgia, serif">Georgia</option>
+          <option value="Garamond, serif">Garamond</option>
+          <option value="'Courier New', monospace">Courier New</option>
+          <option value="Consolas, monospace">Consolas</option>
+        </select>
+      </div>
+      <div class="ts-field grow">
+        <label>Size <span id="timerSizeVal">100</span>%</label>
+        <input type="range" id="timerFontSize" min="40" max="160" value="100">
+      </div>
+      <button id="timerSettingsCloseBtn" class="icon-btn">✕</button>
+    </div>
+    <button id="timerSettingsToggleBtn" class="icon-btn" aria-label="Timer display settings">Aa</button>
+
+    <div id="timerDigits"></div>
+
+    <button id="timerControlsToggleBtn" class="icon-btn" aria-label="Hide controls">⌄</button>
+    <div id="timerControls">
+      <button id="timerResetBtn" class="icon-btn">↺</button>
+      <button id="timerPauseBtn" class="icon-btn">⏸</button>
+      <button id="timerCloseBtn" class="icon-btn">✕</button>
+    </div>
+  </div>
+
+  <!-- DISPLAY AREA -->
+  <div id="displayWrapper">
+    <div id="displayArea">
+      <span id="displayText" class="static">Type something below…</span>
+    </div>
+  </div>
+
+  <!-- INPUT BAR -->
+  <div id="inputBar">
+    <textarea id="textInput" placeholder="Type your text here... (Enter to update, Shift+Enter for new line)" rows="1"></textarea>
+    <button id="updateBtn">Update</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
